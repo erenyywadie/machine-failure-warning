@@ -6,7 +6,7 @@ An end-to-end machine learning project that predicts whether a machine is at ris
 
 **Demo videos:**
 - [Demo 1](https://drive.google.com/file/d/1-_T-t_a1NWHf5XEf43LG0xKVN5gpsWBE/view?usp=drive_link)
-- [Demo 2](https://drive.google.com/file/d/1-_T-t_a1NWHf5XEf43LG0xKVN5gpsWBE/view?usp=drive_link)
+- [Demo 2](https://drive.google.com/file/d/1nB-lGgT1ORWEyk3aTRD2rtquNe4Kpm_x/view?usp=drive_link)
 ---
 
 ## 1. Problem
