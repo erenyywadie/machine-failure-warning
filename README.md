@@ -87,8 +87,8 @@ Tuning used `RandomizedSearchCV` on training data only, with stratified 5-fold C
 - The model output is a **risk score, not a calibrated probability** (Brier score 0.011 on out-of-fold data; class weights shift the scores). The app labels it accordingly.
 
 ### Explainability (SHAP)
-- **Global:** SHAP bar and beeswarm plots show which features drive predictions overall (torque, power and tool wear are the main drivers; see the notebook for the full ranking).
-- **Local:** waterfall plots for a caught failure, a missed failure and a normal case. The app shows a waterfall for every prediction.
+- **Global:** SHAP bar and beeswarm plots show which features drive predictions overall: `power`, rotational speed and tool wear are the top three (mean |SHAP| about 0.11 each), followed by torque and `temp_diff`. Both engineered features rank in the top five. Air/process temperature and product type matter little.-
+- **Local:** waterfall plots for a caught failure, a missed failure and a normal case. In the missed failure every feature pushes toward "normal". The app shows a waterfall for every prediction.
 - **Limitations:** SHAP explains the model's behaviour, not the physical cause of a failure. The data is synthetic, so explanations may not match real machines.
 
 ## 4. The app
