@@ -43,7 +43,8 @@ Unplanned machine downtime is expensive. Maintenance teams want an early warning
 3. **Product type matters.** Failure rate is 3.9% for L, 2.8% for M and 2.1% for H.
 4. **Rotational speed is heavily skewed** (skew 1.99, kurtosis 7.39) with high-speed outliers.
 5. **Multicollinearity is acceptable.** VIF is about 4.3 for the temperature and speed/torque pairs, and 1.0 for tool wear.
-6. An automated EDA report generated with ydata-profiling is available in `eda_report.html` (download it and open in a browser).
+
+ An automated EDA report generated with ydata-profiling is available in `eda_report.html` (download it and open in a browser).
 
 ### Feature engineering
 Two features were created and justified by physics: `temp_diff` (process minus air temperature) and `power` (torque × rotational speed × 2π/60).
@@ -136,10 +137,9 @@ Then open http://localhost:8501.
 ├── model_bundle.joblib    # fitted pipeline + threshold + metadata
 ├── requirements.txt       # dependencies (scikit-learn pinned to the training version)
 ├── MLPROJECT.ipynb        # full workflow: EDA, cleaning, modelling, evaluation, SHAP
-└── ai4i+2020+predictive+maintenance+dataset.zip   # raw data (UCI)
-├── eda_report.html        # automated EDA report (download and open in a browser)
+├── ai4i+2020+predictive+maintenance+dataset.zip   # raw data (UCI)
+└── eda_report.html        # automated EDA report (download and open in a browser)
 ```
-
 ## 7. Limitations
 
 - Trained on synthetic data; real-world performance is not guaranteed.
