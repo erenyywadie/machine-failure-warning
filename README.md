@@ -15,7 +15,7 @@ Unplanned machine downtime is expensive. Maintenance teams want an early warning
 
 - **Task:** binary classification (`Machine failure` = 0 / 1)
 - **Intended users:** maintenance engineers and plant supervisors
-- **Success criteria:** catch as many real failures as possible (recall) while keeping false alarms low (precision). F1 and ROC-AUC are used to compare models.
+- **Success criteria:** on the failure class, recall >= 0.75, F1 >= 0.80 and ROC-AUC >= 0.95 (cross-validation, then the untouched test set). Accuracy is not used because failures are rare.
 
 ## 2. Dataset
 
@@ -23,6 +23,9 @@ Unplanned machine downtime is expensive. Maintenance teams want an early warning
 - **Source:** UCI Machine Learning Repository
 - **Size:** 10,000 records, 14 columns, no missing values, no duplicates
 - **Nature:** synthetic data that mimics real industrial machines (so results on real machines are not guaranteed)
+ - **License:** CC BY 4.0 (https://doi.org/10.24432/C5HS5C)
+- **Collection method:** generated synthetically by the dataset author with physical rules (random-walk temperatures, speed derived from a fixed power, normally distributed torque, tool-wear and failure rules); no real machines were measured
+ 
 - **Class balance:** 96.6% normal vs 3.4% failures (339 failures), so the problem is highly imbalanced
 
 **Inputs used:** product `Type` (L/M/H), air temperature, process temperature, rotational speed, torque, tool wear.
@@ -70,6 +73,15 @@ The new features clearly helped, especially for Random Forest (F1 0.530 → 0.79
 | Logistic Regression | 0.274 | 0.275 | 0.823 | 0.165 | 0.918 |
 | **Random Forest** | 0.793 | **0.828** | 0.768 | 0.904 | 0.979 |
 | XGBoost | 0.780 | 0.784 | 0.790 | 0.782 | 0.975 |
+**Runtime and complexity**
+
+| Model | Default 5-fold CV time (s) | Tuned configuration | Complexity |
+|---|---|---|---|
+| Logistic Regression | 0.26 | C = 2.48 | 10 coefficients + intercept |
+| Random Forest | 3.59 | 314 trees, max_depth = None, min_samples_leaf = 3, max_features = 0.5 | hundreds of unlimited-depth trees |
+| XGBoost | 0.64 | 171 trees, max_depth = 4, learning_rate = 0.254 | 171 shallow boosted trees |
+
+Random Forest is the slowest and most complex, but its tuned F1 (0.828) is clearly higher than Logistic Regression (0.275) and XGBoost (0.784), and the extra cost is only a few seconds.
 
 Tuning used `RandomizedSearchCV` on training data only, with stratified 5-fold CV. Final CV comparison used a different CV seed.
 
